@@ -1,0 +1,46 @@
+@import 'leaflet/dist/leaflet.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 99%;
+    --foreground: 222 62% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 62% 14%;
+    --primary: 222 66% 14%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 95%;
+    --secondary-foreground: 222 50% 22%;
+    --muted: 214 32% 95%;
+    --muted-foreground: 218 16% 42%;
+    --accent: 174 78% 32%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 216 24% 90%;
+    --input: 216 24% 86%;
+    --ring: 174 78% 36%;
+  }
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-navy-900; }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+}
+
+/* Map pins – colour comes from complaint status */
+.cf-pin { position: relative; width: 28px; height: 28px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 3px solid #fff; box-shadow: 0 4px 10px rgba(11,27,58,.4); }
+.cf-pin::after { content: ''; position: absolute; inset: 6px; background: #fff; border-radius: 50%; }
+.leaflet-container { font-family: inherit; background: #e9eef5; }
+.leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 12px 32px -8px rgba(11,27,58,.35); padding: 0; overflow: hidden; }
+.leaflet-popup-content { margin: 0; width: 220px !important; }
+.leaflet-popup-close-button { color: #fff !important; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.leaflet-control-zoom a { color: #0B1B3A !important; }
